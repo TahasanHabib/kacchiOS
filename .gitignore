@@ -1,0 +1,17 @@
+# Build artifacts
+*.o
+*.elf
+*.bin
+*.img
+*.iso
+
+# OS / Editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Local course materials & reference textbooks
+task/
