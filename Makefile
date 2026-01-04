@@ -1,14 +1,22 @@
 # Makefile for kacchiOS
-CC = gcc
-LD = ld
-AS = as
+# Changed to use i686 cross-compiler tools for 32-bit compilation on ARM64 system
+CC = i686-linux-gnu-gcc
+LD = i686-linux-gnu-ld
+AS = i686-linux-gnu-as
+# Original: CC = gcc
+# Original: LD = ld
+# Original: AS = as
 
-CFLAGS = -m32 -ffreestanding -O2 -Wall -Wextra -nostdinc \
+# Removed -m32 flag as it's not supported; using cross-compiler instead
+CFLAGS = -ffreestanding -O2 -Wall -Wextra -nostdinc \
          -fno-builtin -fno-stack-protector -I.
-ASFLAGS = --32
+# Original: CFLAGS = -m32 -ffreestanding -O2 -Wall -Wextra -nostdinc \
+#          -fno-builtin -fno-stack-protector -I.
+ASFLAGS = 
+# Original: ASFLAGS = --32
 LDFLAGS = -m elf_i386
 
-OBJS = boot.o kernel.o serial.o string.o
+OBJS = boot.o kernel.o serial.o string.o memory.o process.o scheduler.o ctxsw.o
 
 all: kernel.elf
 
